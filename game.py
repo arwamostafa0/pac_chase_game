@@ -1,7 +1,4 @@
-"""
-game.py  (Member 5)
-Game rules and state.
-"""
+
 from settings import (DIRS, GHOST_DELAY, KEYMAP, PLAYER_DELAY,
                       SCARED_TICKS, START_LIVES)
 from maze import Maze
@@ -16,7 +13,7 @@ class Game:
         self.message = ""
         self.new_game()
 
-    # ----- game management -----
+    # --game management --
     def new_game(self):
         self.score = 0
         self.lives = START_LIVES
@@ -44,9 +41,8 @@ class Game:
     def ghost_delay(self): 
         return max(3, GHOST_DELAY + 1 - self.level) 
 
-    # ----- input -----
+    # --input --
     def handle_key(self, key):
-        """`key` is the Tk keysym in lowercase (up, w, space, p ...)."""
         k = key.lower()
         if k in KEYMAP:
             self.next_dir = KEYMAP[k]
@@ -68,7 +64,7 @@ class Game:
         self.state = "playing"
         self.message = ""
 
-    # ----- player movement -----
+    # --player movement --
     def step_cell(self, cell, direction):
         if direction is None:# direction == None:
             return None
@@ -107,7 +103,7 @@ class Game:
             self.score += 500
             self.start_level()
 
-    # ----- rules -----
+    # --rules --
     def check_collisions(self):
         for g in self.ghosts:
             if g.pos != self.player or g.eaten:   # a just-eaten ghost is harmless
@@ -136,7 +132,7 @@ class Game:
                 for g in self.ghosts:
                     g.scared = False
 
-    # ----- one frame of logic -----
+    # --one frame of logic --
     def step(self):
         if self.state != "playing":
             return
