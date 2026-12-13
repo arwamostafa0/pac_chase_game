@@ -1,6 +1,6 @@
 
 from settings import (DIRS, GHOST_DELAY, KEYMAP, PLAYER_DELAY,
-                      SCARED_TICKS, START_LIVES)
+                    SCARED_TICKS, START_LIVES)
 from maze import Maze
 from ghosts import create_ghosts, move_ghosts
 
