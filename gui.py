@@ -124,23 +124,23 @@ class GameView:
             item_id = self.dot_items.pop(cell)        # remove it from the dictionary and get its canvas id
             self.canvas.delete(item_id)               # remove the circle from the screen
        
-def render(self): 
-    game = self.game 
-    c= self.canvas
-    self.sync_dots()
-    x, y = self.xy(game.player)
-  # Get the starting angle based on Pac-Man's current direction.
-    angles = {"right": 0, "up": 90, "left": 180, "down": 270}
-    base = angles[game.face]
-    if game.mouth:
-      c.itemconfig(self.pac, start=base + 35, extent=290)
-    else:
-      c.itemconfig(self.pac, start=base, extent=359)
+     def render(self): 
+      game = self.game 
+      c= self.canvas
+      self.sync_dots()
+      x, y = self.xy(game.player)
+      # Get the starting angle based on Pac-Man's current direction.
+      angles = {"right": 0, "up": 90, "left": 180, "down": 270}
+      base = angles[game.face]
+      if game.mouth:
+       c.itemconfig(self.pac, start=base + 35, extent=290)
+      else:
+       c.itemconfig(self.pac, start=base, extent=359)
 # Move Pac-Man to his current cell, leaving a 4px margin on each side
-    c.coords(self.pac, x + 4, y + 4, x + CELL - 4, y + CELL - 4)
-    c.tag_raise(self.pac) # Bring Pac-Man to the front of the canvas.
+      c.coords(self.pac, x + 4, y + 4, x + CELL - 4, y + CELL - 4)
+      c.tag_raise(self.pac) # Bring Pac-Man to the front of the canvas.
 # Ghosts
-    for g in game.ghosts:
+      for g in game.ghosts:
        body, eye1, eye2 = self.ghost_items[g.name]
        gx, gy = self.xy(g.pos)
        color = g.color
@@ -157,10 +157,10 @@ def render(self):
        c.tag_raise(eye1)
        c.tag_raise(eye2)
   # HUD and message box
-    c.itemconfig(self.score_text, text=f"SCORE {game.score}")
-    c.itemconfig(self.level_text, text=f"LEVEL {game.level}")
-    c.itemconfig(self.lives_text, text=f"LIVES {game.lives}")     
-    if game.message != self._shown_message:
-      self.show_message(game.message)
+      c.itemconfig(self.score_text, text=f"SCORE {game.score}")
+      c.itemconfig(self.level_text, text=f"LEVEL {game.level}")
+      c.itemconfig(self.lives_text, text=f"LIVES {game.lives}")     
+      if game.message != self._shown_message:
+         self.show_message(game.message)
  
   
