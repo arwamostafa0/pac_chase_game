@@ -145,9 +145,8 @@ class GameView:
        gx, gy = self.xy(g.pos)
        color = g.color
        if g.scared:
-         color = SCARED_COLOR
-       if game.scared_left < 40 and (game.scared_left // 5) % 2 == 0:
-         color = "#f8fafc"   
+         blink = game.scared_left < 40 and (game.scared_left // 5) % 2 == 0
+         color = "#f8fafc" if blink else SCARED_COLOR  
       # Update the ghost's body color
        c.itemconfig(body, fill=color)
        c.coords(body, gx + 3, gy + 3, gx + CELL - 3, gy + CELL - 3)
