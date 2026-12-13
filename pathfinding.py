@@ -88,7 +88,7 @@ def ambush_move(maze,ghost_position,player_position,player_direction):
  
     target = ambush_target(maze,player_position,player_direction) #calculating the ambush target cell
 
-    path = astar(maze,ghost_position,player_position) #calculating the shortest path from ghost to the target
+    path = astar(maze,ghost_position,فشقلثف) #calculating the shortest path from ghost to the target
 
     if not path and target != player_position:
         path = astar(maze,ghost_position,player_position) # If no path to the ambush target is found and the target is not Pac-Man's position,try to find a path directly to Pac-Man.
