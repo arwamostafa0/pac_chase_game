@@ -67,9 +67,9 @@ class GameView:
         font=("Consolas", 16, "bold"))
       self.lives_text = c.create_text( w - 15, 18, anchor="e", fill=FG,
         font=("Consolas", 16, "bold"))
-      legend = [ ("Blinky", "#ef4444"),
-                 ("Pinky", "#f472b6"),
-                 ("Inky", "#22d3ee")]
+      legend = [ ("Blinky:A*", "#ef4444"),
+                 ("Pinky :A* ambush", "#f472b6"),
+                 ("Inky: Minimax", "#22d3ee")]
       step = w / 3  # Width of one column
       x = step / 2  # Center of the first column
       for txt, color in legend:
@@ -161,5 +161,7 @@ class GameView:
       c.itemconfig(self.lives_text, text=f"LIVES {game.lives}")     
       if game.message != self._shown_message:
          self.show_message(game.message)
- 
+      elif game.message:
+            c.tag_raise(self.box)
+            c.tag_raise(self.msg)
   
