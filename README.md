@@ -216,8 +216,6 @@ pac-chase/
 ├── ghosts.py                  # Ghost class, frightened mode, move dispatch, ghost timing
 ├── game.py                    # Game rules and state (no drawing)
 ├── gui.py                     # Tkinter view (drawing only)
-├── pac_chase_original.py      # The original single-file version, kept as a reference
-├── regression_vs_original.py  # Replays the same inputs on both versions
 └── docs/                      # Screenshots
 ```
 
