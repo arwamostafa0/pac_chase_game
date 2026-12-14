@@ -67,8 +67,6 @@ def move_ghosts(game): # Updates ghost positions
         if game.ticks < g.release:
             continue
 
-        g.eaten = False
-
         if g.scared:
             delay = SCARED_DELAY
         else:
@@ -77,7 +75,11 @@ def move_ghosts(game): # Updates ghost positions
         if game.ticks % delay:
             continue
 
-        g.pos = choose_move(g, game)
+        g.eaten = False
+        new_pos = choose_move(g, game)
+        if any(o is not g and o.pos == new_pos for o in game.ghosts):
+            new_pos = g.pos  # استنى مكانك لو الخلية مشغولة
+        g.pos = new_pos
 
         game.check_collisions()
 

@@ -88,6 +88,9 @@ def ambush_move(maze,ghost_position,player_position,player_direction):
  
     target = ambush_target(maze,player_position,player_direction) #calculating the ambush target cell
 
+    if maze.dist[ghost_position][player_position] <= 4:  # NEW: Pinky is already close
+        target = player_position                          # NEW: go straight for Pac-Man
+
     path = astar(maze,ghost_position,target) #calculating the shortest path from ghost to the target
 
     if not path and target != player_position:
