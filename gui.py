@@ -140,9 +140,10 @@ class GameView:
       c.coords(self.pac, x + 4, y + 4, x + CELL - 4, y + CELL - 4)
       c.tag_raise(self.pac) # Bring Pac-Man to the front of the canvas.
 # Ghosts
-      for g in game.ghosts:
+      for i, g in enumerate(game.ghosts):
        body, eye1, eye2 = self.ghost_items[g.name]
        gx, gy = self.xy(g.pos)
+       gx += (i - 1) * 4
        color = g.color
        if g.scared:
          blink = game.scared_left < 40 and (game.scared_left // 5) % 2 == 0
