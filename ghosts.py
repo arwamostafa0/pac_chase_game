@@ -15,13 +15,13 @@ class Ghost:
         self.scared = False
         self.eaten = False
 
-    def respawn(self, release, eaten=False): # Resets ghost position and status.
+    def respawn(self, release, eaten=False): 
         self.pos = self.start
         self.scared = False
         self.release = release
         self.eaten = eaten
 
-def create_ghosts(maze): # Return List[Ghost]
+def create_ghosts(maze): 
     starts = maze.ghost_starts
     return [
         Ghost("Blinky", "#ef4444", "chase", starts[0], 0),
@@ -67,6 +67,9 @@ def move_ghosts(game): # Updates ghost positions
         if game.ticks < g.release:
             continue
 
+        if game.scared_left > 0:
+            g.scared = True
+
         if g.scared:
             delay = SCARED_DELAY
         else:
@@ -77,10 +80,8 @@ def move_ghosts(game): # Updates ghost positions
 
         g.eaten = False
         new_pos = choose_move(g, game)
-        if any(o is not g and o.pos == new_pos for o in game.ghosts):
-            new_pos = g.pos  # استنى مكانك لو الخلية مشغولة
-        g.pos = new_pos
 
+        g.pos = new_pos
         game.check_collisions()
 
         if game.state != "playing":
