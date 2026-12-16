@@ -10,12 +10,12 @@ def main():
     root= tk.Tk() #make the root window
     game=Game()
     view=GameView(root,game)
-    root.bind("<KeyPress>",lambda e:game.handle_key(e.keysym.lower()))
+    root.bind("<KeyPress>",lambda e:game.handle_key(e.keysym.lower())) #event driven
 
     def loop():
         game.step()
         view.render()
-        root.after(TICK_MS,loop)
+        root.after(TICK_MS,loop) #schedules the next update
     loop()
     root.mainloop()
 
