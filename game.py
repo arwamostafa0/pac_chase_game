@@ -98,6 +98,7 @@ class Game:
             self.scared_left = SCARED_TICKS
             for g in self.ghosts:
                 g.scared = True
+                g.flee_target = None
         if (not self.maze.dots) and (not self.maze.pellets):
             self.level += 1
             self.score += 500
@@ -131,6 +132,7 @@ class Game:
             if self.scared_left == 0:
                 for g in self.ghosts:
                     g.scared = False
+                    g.flee_target = None
 
     # --one frame of logic --
     def step(self):
