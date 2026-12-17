@@ -34,7 +34,7 @@ class Game:
         self.mouth = True
         self.ticks = 0
         self.scared_left = 0
-        for i, g in enumerate(self.ghosts): #i=0; for g in self.ghosts:;g.respawn( i * 60) i+=1
+        for i, g in enumerate(self.ghosts): 
             g.respawn(i * 60)
 
     @property
@@ -51,7 +51,7 @@ class Game:
         elif k == "space":
             if self.state == "over": # game over: restart
                 self.new_game()
-            elif self.state in ("ready", "paused"):# self.state == "ready" or self.state == "paused":
+            elif self.state in ("ready", "paused"):
                 self.resume()
         elif k == "p":
             if self.state == "playing":
@@ -66,7 +66,7 @@ class Game:
 
     # --player movement --
     def step_cell(self, cell, direction):
-        if direction is None:# direction == None:
+        if direction is None:
             return None
         dc, dr = DIRS[direction]
         nb = (cell[0] + dc, cell[1] + dr)
@@ -76,14 +76,14 @@ class Game:
             return nb
 
     def move_player(self):
-        nxt = self.step_cell(self.player, self.next_dir)   # try the buffered turn first
+        nxt = self.step_cell(self.player, self.next_dir)   
         if nxt is not None:
             self.dir = self.next_dir
         else:
-            nxt = self.step_cell(self.player, self.dir)    # otherwise keep going
+            nxt = self.step_cell(self.player, self.dir)    
         if nxt is not None:
             self.player = nxt
-            self.face = self.dir # GUI to rigth  
+            self.face = self.dir  # GUI 
             self.mouth = not self.mouth # atomation 
             self.eat()
 
@@ -106,7 +106,7 @@ class Game:
     # --rules --
     def check_collisions(self):
         for g in self.ghosts:
-            if g.pos != self.player or g.eaten:   # a just-eaten ghost is harmless
+            if g.pos != self.player or g.eaten:   
                 continue
             if g.scared:
                 self.score += 200
