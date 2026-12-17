@@ -14,12 +14,16 @@ class Ghost:
         self.pos = start
         self.scared = False
         self.eaten = False
+        self.flee_target = None
+
 
     def respawn(self, release, eaten=False): 
         self.pos = self.start
         self.scared = False
         self.release = release
         self.eaten = eaten
+        self.flee_target = None
+
 
 def create_ghosts(maze): 
     starts = maze.ghost_starts
@@ -29,28 +33,37 @@ def create_ghosts(maze):
         Ghost("Inky", "#22d3ee", "minimax", starts[2], 120),
     ]
 
-def flee_move(maze, ghost_pos, player_pos):# Selects a neighboring cell farthest from the player.Return cell->tuple
-    options = maze.neighbors(ghost_pos)
+def flee_move(ghost, game):
+    maze = game.maze
+    player = game.player
 
-    distances = []
-    for n in options:
-        distances.append(maze.dist[n][player_pos])
+    # Choose a new target if needed
+    if ghost.flee_target is None or ghost.pos == ghost.flee_target:
 
-    far = max(distances)
+        best_distance = -1
+        best_target = ghost.pos
 
-    best = []
-    for n in options:
-        if maze.dist[n][player_pos] == far:
-            best.append(n)
+        for cell in maze.dist:
+            if cell == ghost.pos or cell == player:
+                continue
 
-    return random.choice(best)
+            distance = maze.dist[player][cell]
+
+            if distance > best_distance:
+                best_distance = distance
+                best_target = cell
+
+        ghost.flee_target = best_target
+
+    # Move toward the target using A*
+    return chase_move(maze, ghost.pos, ghost.flee_target)
 
 def choose_move(ghost, game): # Selects the next ghost position based on its AI strategy.Return cell -> tuple
     maze = game.maze
     player = game.player
 
     if ghost.scared:
-        return flee_move(maze, ghost.pos, player)
+        return flee_move(ghost,game)
 
     if ghost.kind == "minimax":
         return minimax_move(maze, ghost.pos, player)
